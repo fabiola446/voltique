@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Voltique - Online Electronics Shop</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display&family=Lora&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" 
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" 
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <style>
+    /* General */
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Lora', serif;
+      background-color: darkkhaki;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      color: #333;
+    }
+    a { text-decoration: none; color: inherit; }
+
+    /* Navbar */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 50px;
+      background-color: #fff;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      color: #D8C3A5;
+      font-weight: bold;
+    }
+    .nav-links a {
+      margin-left: 25px;
+      font-weight: 500;
+      color: #333;
+    }
+    .nav-buttons a {
+      margin-left: 15px;
+      padding: 6px 15px;
+      background-color: #D8C3A5;
+      color: #fff;
+      border-radius: 6px;
+      font-family: 'Playfair Display', serif;
+      font-size: 14px;
+    }
+    .nav-buttons a:hover,
+    .nav-links a:hover { opacity: 0.8; }
+
+    /* Hero Section */
+    main {
+      flex: 1;
+    }
+    .hero {
+      text-align: center;
+      padding: 70px 20px;
+      background-image: url('hero-electronics.jpg');
+      background-size: cover;
+      background-position: center;
+      color: #333;
+    }
+    .hero h1 {
+      font-size: 48px;
+      margin-bottom: 20px;
+      background-color: rgba(255,255,255,0.7);
+      display: inline-block;
+      padding: 10px 20px;
+      border-radius: 8px;
+    }
+    .hero p {
+      font-size: 20px;
+      margin-bottom: 30px;
+      background-color: rgba(255,255,255,0.6);
+      display: inline-block;
+      padding: 5px 15px;
+      border-radius: 5px;
+    }
+    .hero a button {
+      padding: 12px 25px;
+      font-size: 16px;
+      background-color: #D8C3A5;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .hero a button:hover { background-color: #b8997c; }
+
+    /* Footer */
+    footer {
+      background-color: #EEDFCC;
+      padding: 40px 50px;
+      text-align: center;
+    }
+    footer p { margin: 10px 0; }
+    footer input[type="email"] {
+      padding: 10px 12px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      width: 250px;
+    }
+    footer button {
+      padding: 10px 18px;
+      background-color: #D8C3A5;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-left: 5px;
+    }
+    footer .social-icons i {
+      font-size: 40px;
+      margin: 0 10px;
+      cursor: pointer;
+    }
+    .fa-square-facebook { color: darkblue; }
+    .fa-square-instagram { color: rgb(230, 95, 117); }
+    .fa-linkedin { color: skyblue; }
+
+    @media(max-width: 768px){
+      nav { flex-direction: column; gap: 10px; }
+      .nav-links, .nav-buttons { display: flex; flex-direction: column; }
+      .hero h1 { font-size: 36px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav>
+    <div class="logo">Voltique</div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="about us.html">About Us</a>
+      <a href="product.html">Products</a>
+      <a href="contact us.html">Contact</a>
+      <a href="#">Cart</a>
+    </div>
+    <div class="nav-buttons">
+      <a href="login.html">Login</a>
+      <a href="signup.html">Sign Up</a>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <main>
+    <section class="hero">
+      <h1>Voltique Electronics</h1>
+      <p>Elegant Devices for Home & Office</p>
+      <a href="products.html"><button>Shop Now</button></a>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <p>Subscribe for updates:</p>
+    <input type="email" placeholder="Enter your email">
+    <button>Subscribe</button>
+    <p>&copy; 2025 Voltique</p>
+    <div class="social-icons">
+      <i class="fa-brands fa-square-facebook"></i>
+      <i class="fa-brands fa-square-instagram"></i>
+      <i class="fa-brands fa-linkedin"></i>
+    </div>
+  </footer>
+
+</body>
+</html>

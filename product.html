@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Voltique Products</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display&family=Lora&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Lora', serif;
+      background-color:darkkhaki; /* Dark elegant background */
+      color: #eee;
+    }
+
+    header {
+      background: rgb(235, 228, 220);
+      padding: 15px 30px;
+      text-align: center;
+      font-size: 22px;
+      font-family: 'Playfair Display', serif;
+      color: #fff;
+      border-bottom: 2px solid #444;
+    }
+
+    /* Search Bar */
+    .search-bar {
+      max-width: 600px;
+      margin: 30px auto;
+      display: flex;
+      gap: 10px;
+    }
+
+    .search-bar input {
+      flex: 1;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+
+    .search-bar button {
+      padding: 12px 20px;
+      background: #D8C3A5;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .search-bar button:hover {
+      background: #b8997c;
+    }
+
+    /* Products Grid */
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+      max-width: 1100px;
+      margin: 40px auto;
+      padding: 20px;
+    }
+
+    .product-card {
+      background: #fff;
+      border-radius: 15px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      transition: transform 0.3s;
+      color: #333;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .product-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 15px;
+    }
+
+    .price {
+      font-weight: bold;
+      margin: 10px 0;
+      font-size: 16px;
+      color: #D8C3A5;
+    }
+
+    .colors span {
+      display: inline-block;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      margin: 0 5px;
+      border: 1px solid #ccc;
+    }
+
+    .black { background: black; }
+    .white { background: white; }
+    .pink { background: pink; }
+    .silver { background: silver; }
+
+    .buy-btn {
+      margin-top: 15px;
+      padding: 10px 18px;
+      background-color: #D8C3A5;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .buy-btn:hover {
+      background-color: #b8997c;
+    }
+
+    .sold {
+      background-color: gray !important;
+      cursor: not-allowed;
+    }
+
+    footer {
+      background: #111;
+      color: #aaa;
+      text-align: center;
+      padding: 20px;
+      margin-top: 50px;
+    }
+ .buy-btn {
+      margin-top: 15px;
+      padding: 10px 18px;
+      background-color: #D8C3A5;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .buy-btn:hover {
+      background-color: #b8997c;
+    }
+
+    .sold {
+      background-color: gray !important;
+      cursor: not-allowed;
+    }
+ /* Navbar */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 50px;
+            background-color: #FFFFFF;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            color: #D8C3A5; /* Strong Beige */
+            font-weight: bold;
+        }
+
+        .nav-links a {
+            margin-left: 25px;
+            font-weight: 500;
+        }
+
+        .nav-buttons a {
+            margin-left: 15px;
+            padding: 6px 15px;
+            background-color: #D8C3A5; /* Strong Beige */
+            color: #fff;
+            border-radius: 6px;
+            font-family: 'Playfair Display', serif;
+            font-size: 14px;
+        }
+
+</style>
+</head>
+<body>
+  <nav>
+  <div class="logo">Voltique</div>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="about us.html">About Us</a>
+    <a href="product.html">Products</a>
+    <a href="contact us.html">Contact</a>
+    <a href="cart.html">Cart</a>
+  </div>
+  <div class="nav-buttons">
+    <a href="login.html">Login</a>
+    <a href="signup.html">Sign Up</a>
+  </div>
+</nav>
+  <header>
+    Voltique – Our Products
+  </header>
+
+  <!-- Search Bar -->
+  <div class="search-bar">
+    <input type="text" id="searchInput" placeholder="Search products...">
+    <button onclick="searchProducts()">Search</button>
+  </div>
+
+  <!-- Products Grid -->
+  <div class="products" id="productGrid">
+    <div class="product-card">
+      <img src="BB fridges.jpg" alt="Voltique fridge">
+      <h3>Voltique fridge</h3>
+      <p class="price">$999</p>
+      <div class="colors">
+        <span class="black"></span>
+        <span class="white"></span>
+        <span class="pink"></span>
+        <span class="silver"></span>
+      </div>
+      <button class="buy-btn" onclick="markAsSold(this)">Buy</button>
+    </div>
+
+    <div class="product-card">
+  <img src="iphine 15.jpg" alt="Voltique phones">
+  <h3>Voltique Smartphone</h3>
+  <p class="price">$1000</p>
+  <div class="colors">
+    <span class="black"></span>
+    <span class="white"></span>
+    <span class="pink"></span>
+  </div>
+  <button class="buy-btn" onclick="markAsSold(this)">Buy</button>
+</div>
+ <div class="product-card">
+  <img src="lc fridge.jpg" alt="Voltique fridge">
+  <h3>Voltique fridge</h3>
+  <p class="price">$400</p>
+  <div class="colors">
+    <span class="black"></span>
+    <span class="white"></span>
+    <span class="pink"></span>
+    <span class="silver"></span>
+  </div>
+  <button class="buy-btn" onclick="markAsSold(this)">Buy</button>
+</div>
+ <div class="product-card">
+  <img src="LG drying machinne.jpg" alt="Voltique drying machinne">
+  <h3>Voltique drying machinne</h3>
+  <p class="price">$200</p>
+  <div class="colors">
+    <span class="black"></span>
+    <span class="white"></span>
+    <span class="pink"></span>
+    <span class="silver"></span>
+  </div>
+  <button class="buy-btn" onclick="markAsSold(this)">Buy</button>
+</div>
+ <div class="product-card">
+  <img src="LG fridge.jpg" alt="Voltique fridge">
+  <h3>Voltique fridge</h3>
+  <p class="price">$350</p>
+  <div class="colors">
+    <span class="black"></span>
+    <span class="white"></span>
+    <span class="pink"></span>
+    <span class="silver"></span>
+  </div>
+  <button class="buy-btn" onclick="markAsSold(this)">Buy</button>
+</div>
+ <div class="product-card">
+  <img src="LG MICRIWAVE.jpg" alt="Voltique microwave">
+  <h3>Voltique microwave</h3>
+  <p class="price">$70</p>
+  <div class="colors">
+    <span class="black"></span>
+    <span class="white"></span>
+    <span class="pink"></span>
+    <span class="silver"></span>
+  </div>
+  <button class="buy-btn" onclick="markAsSold(this)">Buy</button>
+</div>
+ <div class="product-card">
+  <img src="lg tv.jpg" alt="Voltique tv">
+  <h3>Voltique tv</h3>
+  <p class="price">$600</p>
+  <div class="colors">
+    <span class="black"></span>
+    <span class="white"></span>
+    <span class="pink"></span>
+    <span class="silver"></span>
+  </div>
+  <button class="buy-btn" onclick="markAsSold(this)">Buy</button>
+</div>
+ <div class="product-card">
+  <img src="LG washing &drying machine.jpg" alt="Voltique washing&drying machine">
+  <h3>Voltique washing&drying machine</h3>
+  <p class="price">$1300</p>
+  <div class="colors">
+    <span class="black"></span>
+    <span class="white"></span>
+    <span class="pink"></span>
+    <span class="silver"></span>
+  </div>
+  <button class="buy-btn" onclick="markAsSold(this)">Buy</button>
+</div>
+ <div class="product-card">
+  <img src="lighter.jpg" alt="Voltique lighter">
+  <h3>Voltique lighter</h3>
+  <p class="price">$17</p>
+  <div class="colors">
+    <span class="black"></span>
+    <span class="white"></span>
+    <span class="pink"></span>
+    <span class="silver"></span>
+  </div>
+  <button class="buy-btn" onclick="markAsSold(this)">Buy</button>
+</div>
+ <div class="product-card">
+  <img src="lightrings.jpg" alt="Voltique lightrings">
+  <h3>Voltique lightrings</h3>
+  <p class="price">$15 each</p>
+  <div class="colors">
+    <span class="black"></span>
+    <span class="white"></span>
+    <span class="pink"></span>
+    <span class="silver"></span>
+  </div>
+  <button class="buy-btn" onclick="markAsSold(this)">Buy</button>
+</div>
+ <div class="product-card">
+  <img src="microphone mobile.jpg" alt="Voltique mobile microphone">
+  <h3>Voltique microphones</h3>
+  <p class="price">$25</p>
+  <div class="colors">
+    <span class="black"></span>
+    <span class="white"></span>
+    <span class="pink"></span>
+    <span class="silver"></span>
+  </div>
+  <button class="buy-btn" onclick="markAsSold(this)">Buy</button>
+</div>
+ <div class="product-card">
+  <img src="nikon Z7 hd camera.jpg" alt="Voltique nikon 27hd camera">
+  <h3>Voltique nikon 27 hd camera</h3>
+  <p class="price">$200</p>
+  <div class="colors">
+    <span class="black"></span>
+    <span class="white"></span>
+    <span class="pink"></span>
+    <span class="silver"></span>
+  </div>
+  <button class="buy-btn" onclick="markAsSold(this)">Buy</button>
+</div>
+ <div class="product-card">
+  <img src="ninja blender.jpg" alt="Voltique ninja blender">
+  <h3>Voltique ninja blender</h3>
+  <p class="price">$35</p>
+  <div class="colors">
+    <span class="black"></span>
+    <span class="white"></span>
+    <span class="pink"></span>
+    <span class="silver"></span>
+  </div>
+  <button class="buy-btn" onclick="markAsSold(this)">Buy</button>
+</div>
+ <div class="product-card">
+  <img src="ninja mixers.jpg" alt="Voltique ninja mixers">
+  <h3>Voltique mixers</h3>
+  <p class="price">$45</p>
+  <div class="colors">
+    <span class="black"></span>
+    <span class="white"></span>
+    <span class="pink"></span>
+    <span class="silver"></span>
+  </div>
+  <button class="buy-btn" onclick="markAsSold(this)">Buy</button>
+</div>
+ <div class="product-card">
+  <img src="Panasonic microwave.jpg" alt="Voltique microwave">
+  <h3>Voltique microwave</h3>
+  <p class="price">$200</p>
+  <div class="colors">
+    <span class="black"></span>
+    <span class="white"></span>
+    <span class="pink"></span>
+    <span class="silver"></span>
+  </div>
+  <button class="buy-btn" onclick="markAsSold(this)">Buy</button>
+</div>
+ <div class="product-card">
+  <img src="philips airfryer.jpg" alt="Voltique airfryer">
+  <h3>Voltique airfryer</h3>
+  <p class="price">$75</p>
+  <div class="colors">
+    <span class="black"></span>
+    <span class="white"></span>
+    <span class="pink"></span>
+    <span class="silver"></span>
+  </div>
+  <button class="buy-btn" onclick="markAsSold(this)">Buy</button>
+</div>
+ <div class="product-card">
+  <img src="startimes tv.jpg" alt="Voltique Startimes tv">
+  <h3>Voltique television</h3>
+  <p class="price">$350</p>
+  <div class="colors">
+    <span class="black"></span>
+    <span class="white"></span>
+    <span class="pink"></span>
+    <span class="silver"></span>
+  </div>
+  <button class="buy-btn" onclick="markAsSold(this)">Buy</button>
+</div>
+ <div class="product-card">
+  <img src="sony a34 camera.jpg" alt="Voltique camera">
+  <h3>Voltique camera</h3>
+  <p class="price">$200</p>
+  <div class="colors">
+    <span class="black"></span>
+    <span class="white"></span>
+    <span class="pink"></span>
+    <span class="silver"></span>
+  </div>
+  <button class="buy-btn" onclick="markAsSold(this)">Buy</button>
+</div>
+ <div class="product-card">
+  <img src="B headphones.jpg" alt="Voltique headphones">
+  <h3>Voltique headphones</h3>
+  <p class="price">$12</p>
+  <div class="colors">
+    <span class="black"></span>
+    <span class="white"></span>
+    <span class="pink"></span>
+    <span class="silver"></span>
+  </div>
+  <button class="buy-btn" onclick="markAsSold(this)">Buy</button>
+</div>
